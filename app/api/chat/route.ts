@@ -1,5 +1,4 @@
 import { NextResponse, type NextRequest } from 'next/server'
-import { GoogleGenerativeAIStream, StreamingTextResponse } from 'ai'
 import { checkToken, handleError } from '../utils'
 import chat from '@/utils/chat'
 import { ErrorType } from '@/constant/errors'
@@ -46,8 +45,22 @@ export async function POST(req: NextRequest) {
       generationConfig,
       safety,
     })
-    const stream = GoogleGenerativeAIStream(result)
-    return new StreamingTextResponse(stream)
+    const stream = new ReadableStream<Uint8Array>({
+      async start(controller) {
+        const encoder = new TextEncoder()
+        try {
+          for await (const chunk of result.stream) {
+            controller.enqueue(encoder.encode(chunk.text()))
+          }
+          controller.close()
+        } catch (error) {
+          controller.error(error)
+        }
+      },
+    })
+    return new Response(stream, {
+      headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+    })
   } catch (error) {
     if (error instanceof Error) {
       return handleError(error.message)
