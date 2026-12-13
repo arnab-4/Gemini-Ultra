@@ -8,7 +8,7 @@
 ![Docker Pulls](https://img.shields.io/docker/pulls/xiangfa/talk-with-gemini)
 ![GitHub License](https://img.shields.io/github/license/Amery2010/TalkWithGemini)
 
-Deploy your private Gemini application for free with one click, supporting current Gemini API models such as Gemini 3.5 Flash, Gemini 2.5 Pro, Gemini 2.5 Flash, Gemini 3.1 Flash-Lite, and Gemini 2.5 Flash-Lite.
+Deploy your private Gemini application for free with one click, supporting free-tier Gemini API models such as Gemini 4 Hydrogen, Gemini 3.8 Flash, Gemini 3.5 Flash-Lite, and Gemini 3.1 Flash-Lite.
 
 
 
